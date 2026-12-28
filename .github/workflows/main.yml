@@ -1,7 +1,4 @@
-      - name: Fix Kotlin regex escape
-        working-directory: work
-        run: sed -i 's/\\-/-/g' app/src/main/java/com/studio/offlineapk/AndroidApkEngine.kt
-        name: Build Offline APK Studio
+name: Build Offline APK Studio
 
 on:
   workflow_dispatch:
@@ -44,6 +41,10 @@ jobs:
         run: |
           cp template-stub-app/build/outputs/apk/debug/template-stub-app-debug.apk app/src/main/assets/template.apk
           cp studio-web/index.html app/src/main/assets/studio/index.html
+
+      - name: Fix Kotlin regex escape
+        working-directory: work
+        run: sed -i 's/\\-/-/g' app/src/main/java/com/studio/offlineapk/AndroidApkEngine.kt
 
       - name: Build Offline APK Studio (APK & AAB)
         working-directory: work
