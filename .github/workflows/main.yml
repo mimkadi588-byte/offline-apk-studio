@@ -1,4 +1,7 @@
-name: Build Offline APK Studio
+      - name: Fix Kotlin regex escape
+        working-directory: work
+        run: sed -i 's/\\-/-/g' app/src/main/java/com/studio/offlineapk/AndroidApkEngine.kt
+        name: Build Offline APK Studio
 
 on:
   workflow_dispatch:
