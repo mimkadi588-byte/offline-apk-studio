@@ -44,8 +44,7 @@ jobs:
 
       - name: Fix Kotlin regex escape
         working-directory: work
-        run: sed -i 's/\\-/-/g' app/src/main/java/com/studio/offlineapk/AndroidApkEngine.kt
-
+        run: sed -i 's/\\-/-/g; s/setDataAsString/setValueAsString/g' app/src/main/java/com/studio/offlineapk/AndroidApkEngine.kt
       - name: Build Offline APK Studio (APK & AAB)
         working-directory: work
         run: |
